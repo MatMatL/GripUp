@@ -1,3 +1,23 @@
+GripUp — le code du dossier de modélisation
+==========================================
+
+Lancer : clic droit sur src/main/java/fr/td/Verifications.java > Run.
+Chaque vérification porte le code de sa règle (G2…G17), de son hypothèse
+(H1…H11, section 9 du dossier) ou de son scénario (SC1…SC3, section 7).
+
+Un package par bounded context :
+    fr.td.reservation        Réservation et fréquentation (CORE)
+        Grimpeur             agrégat principal : G3, G4, G9, G17
+        Creneau              second agrégat : G2, G5, G7
+        DefectionALAbsence   policy : absence constatée -> défection
+        CalculDesEntreesPrevues  domain service (tarifs, G6)
+    fr.td.formules           Formules et abonnements (supporting)
+    fr.td.formules.paysur    ACL vers PaySûr
+    fr.td.cours              Cours collectifs (supporting)
+    fr.td.inscription        Inscription et badges (generic)
+
+Le texte ci-dessous est le README du projet de départ, conservé tel quel.
+
 TD — Coder votre modèle du domaine
 ==================================
 
