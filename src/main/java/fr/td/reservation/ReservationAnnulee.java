@@ -4,9 +4,10 @@ import fr.td.inscription.GrimpeurId;
 
 /**
  * Événement : un grimpeur a annulé une réservation de créneau.
- * tardive = annulée moins de 24 h avant le début (G8) : Formules et abonnements
- * en déduit les entrées perdues du porteur de carte, et le compteur de
- * défections (G9) en tient compte.
+ * tardive = annulée moins de 24 h avant le début (G8) : c'est une défection
+ * (G9), et le porteur de carte perd les entrées prévues, que Formules et
+ * abonnements décompte.
  */
-public record ReservationAnnulee(GrimpeurId grimpeur, Creneau creneau, boolean tardive) {
+public record ReservationAnnulee(GrimpeurId grimpeur, CreneauId creneau, boolean tardive,
+                                 EntreesPrevues entreesPerdues) {
 }
