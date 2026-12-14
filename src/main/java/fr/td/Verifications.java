@@ -490,6 +490,21 @@ public class Verifications {
                     attendu(alAccueil.id(), enReservation.id());
                     differents(alAccueil, enReservation);
                 });
+        verifier("H14", "un grimpeur de 15 ans ne peut pas accompagner un mineur",
+                () -> {
+                    fr.td.inscription.Grimpeur lou = fr.td.inscription.Grimpeur.inscrire(
+                            new GrimpeurId("LOU"), "Lou", LocalDate.of(2011, 1, 1), LE_1ER_MARS);
+                    refuse(() -> fr.td.inscription.Grimpeur.inscrireMineur(
+                            new GrimpeurId("JADE"), "Jade", LocalDate.of(2014, 1, 1), lou, LE_1ER_MARS));
+                });
+        verifier("H14", "un adulte de 18 ans tout juste peut accompagner un mineur",
+                () -> {
+                    fr.td.inscription.Grimpeur sam = fr.td.inscription.Grimpeur.inscrire(
+                            new GrimpeurId("SAM"), "Sam", LocalDate.of(2008, 3, 1), LE_1ER_MARS);
+                    attendu(sam.id(), fr.td.inscription.Grimpeur.inscrireMineur(
+                            new GrimpeurId("JADE"), "Jade", LocalDate.of(2014, 1, 1), sam, LE_1ER_MARS)
+                            .accompagnateur().orElseThrow());
+                });
     }
 
     // ---------------------------------------------------------------------

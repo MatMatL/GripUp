@@ -3,7 +3,7 @@ GripUp — le code du dossier de modélisation
 
 Lancer : clic droit sur src/main/java/fr/td/Verifications.java > Run.
 Chaque vérification porte le code de sa règle (G2…G17), de son hypothèse
-(H1…H11, section 9 du dossier) ou de son scénario (SC1…SC3, section 7).
+(H1…H14, section 9 du dossier) ou de son scénario (SC1…SC3, section 7).
 
 Un package par bounded context :
     fr.td.reservation        Réservation et fréquentation (CORE)

@@ -15,6 +15,8 @@ import java.util.Optional;
 public class Grimpeur {
     /** G15 : en dessous de cet âge, le grimpeur doit être accompagné. */
     public static final int AGE_SANS_ACCOMPAGNATEUR = 14;
+    /** H14 : l'accompagnateur d'un mineur (G15) est un adulte, c'est-à-dire majeur. */
+    public static final int AGE_ADULTE = 18;
 
     private final GrimpeurId id;
     private final String nom;
@@ -47,8 +49,8 @@ public class Grimpeur {
                                          Grimpeur accompagnateur, LocalDate aujourdhui) {
         if (accompagnateur == null)
             throw new InscriptionRefusee("G15 : un mineur s'inscrit avec un accompagnateur");
-        if (accompagnateur.estMineur(aujourdhui))
-            throw new InscriptionRefusee("G15 : l'accompagnateur doit être un adulte inscrit");
+        if (!accompagnateur.estAdulte(aujourdhui))
+            throw new InscriptionRefusee("G15, H14 : l'accompagnateur doit être un adulte (18 ans) inscrit");
         return new Grimpeur(id, nom, dateDeNaissance, accompagnateur.id());
     }
 
@@ -62,6 +64,10 @@ public class Grimpeur {
 
     public boolean estMineur(LocalDate aujourdhui) {
         return Period.between(dateDeNaissance, aujourdhui).getYears() < AGE_SANS_ACCOMPAGNATEUR;
+    }
+
+    public boolean estAdulte(LocalDate aujourdhui) {
+        return Period.between(dateDeNaissance, aujourdhui).getYears() >= AGE_ADULTE;
     }
 
     public Optional<GrimpeurId> accompagnateur() {
